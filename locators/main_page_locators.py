@@ -13,10 +13,10 @@ class MainPageLocators:
     ORDER_NUMBER = (By.XPATH, './/div[p[text()="идентификатор заказа"]]/h2') # Номер оформленного заказа
 
     #Ингредиенты
-    CHOSEN_INGREDIENT = (By.XPATH, './/a[img[@alt="Краторная булка N-200i"]]') # Карточка выбранного ингредиента
-    INGREDIENT_COUNTER = (By.XPATH, './/a[img[@alt="Краторная булка N-200i"]]/div[contains(@class, "counter_counter")]/p') # Счётчик краторной булочки
+    CHOSEN_BUN = (By.XPATH, './/a[img[@alt="Краторная булка N-200i"]]') # Карточка выбранного ингредиента
+    BUN_COUNTER = (By.XPATH, './/a[img[@alt="Краторная булка N-200i"]]/div[contains(@class, "counter_counter")]/p') # Счётчик краторной булочки
     INGREDIENT_DRAG_AREA = (By.XPATH, './/section[contains(@class, "BurgerConstructor_basket")]') # Область перетаскивания ингредиентов в конструкторе
-    INGREDIENT_INSIDE_CONSTRUCTOR = (By.XPATH, './/span[text()="Краторная булка N-200i (верх)"]')  # Добавленная булочка внутри конструктора
+    BUN_INSIDE_CONSTRUCTOR = (By.XPATH, './/span[text()="Краторная булка N-200i (верх)"]')  # Добавленная булочка внутри конструктора
     CHOSEN_FILLING = (By.XPATH, './/a[img[@alt="Хрустящие минеральные кольца"]]') # Карточка выбранной начинки
 
     #Модальное окно с деталями ингредиента
@@ -25,4 +25,3 @@ class MainPageLocators:
 
     #Общие элементы модальных окон
     CLOSE_MODAL_BUTTON = (By.XPATH, './/button[contains(@class, "Modal_modal__close")]') # Кнопка закрытия модального окна
-    

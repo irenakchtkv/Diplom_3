@@ -6,7 +6,7 @@ class OrderFeedPageLocators:
     ORDER_FEED_TITLE = (By.XPATH, './/h1[text()="Лента заказов"]') # Заголовок «Лента заказов»
 
     #Счётчики заказов
-    ALL_TIME_COUNERT = (By.XPATH, './/div[p[text()="Выполнено за все время:"]]/p[2]') # Счётчик «Выполнено за всё время»
+    ALL_TIME_COUNTER = (By.XPATH, './/div[p[text()="Выполнено за все время:"]]/p[2]') # Счётчик «Выполнено за всё время»
     TODAY_COUNTER = (By.XPATH, './/div[p[text()="Выполнено за сегодня:"]]/p[2]') # Счётчик «Выполнено за сегодня»
 
     #Заказы в работе

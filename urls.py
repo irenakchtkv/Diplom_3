@@ -6,5 +6,5 @@ class URL:
     INGREDIENT_MODAL_WINDOW = f"{MAIN_URL}ingredient/"
 
     # Эндпоинты API
-    CREATE_USER = "/api/auth/register"
-    DELETE_USER = "/api/auth/user"
+    CREATE_USER = "api/auth/register"
+    DELETE_USER = "api/auth/user"
