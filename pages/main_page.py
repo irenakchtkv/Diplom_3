@@ -3,13 +3,10 @@ from urls import URL
 from pages.base_page import BasePage
 from pages.order_feed_page import OrderFeedPage
 from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
-
 
 
 class MainPage(BasePage):
+
 
     @allure.step('Открыть главную страницу Stellar Burgers')
     def open_main_page(self):
@@ -84,8 +81,7 @@ class MainPage(BasePage):
     def get_order_number(self, timeout=30):
         self.wait_for_element_visibility(MainPageLocators.ORDER_NUMBER)
 
-        WebDriverWait(self.driver, timeout).until_not(
-            EC.text_to_be_present_in_element(MainPageLocators.ORDER_NUMBER, "9999"))
+        self.wait_for_text_change(MainPageLocators.ORDER_NUMBER, "9999", timeout)
 
         return self.get_element_text(MainPageLocators.ORDER_NUMBER)
     

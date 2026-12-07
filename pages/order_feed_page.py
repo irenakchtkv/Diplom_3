@@ -1,5 +1,4 @@
 from pages.base_page import BasePage
-from selenium.webdriver.support.wait import WebDriverWait
 from locators.order_feed_page_locators import OrderFeedPageLocators
 from urls import URL
 import allure
@@ -42,18 +41,12 @@ class OrderFeedPage(BasePage):
 
     @allure.step('Дождаться увеличения счётчика за всё время')
     def wait_for_all_time_counter_increase(self, initial_value, timeout=30):
-        return WebDriverWait(self.driver, timeout).until(
-            lambda _: self.get_all_time_counter() > initial_value
-            )
+        return self.wait_for_condition(lambda _: self.get_all_time_counter() > initial_value, timeout)
 
     @allure.step('Дождаться увеличения счётчика за сегодня')
     def wait_for_today_counter_increase(self, initial_value, timeout=30):
-        return WebDriverWait(self.driver, timeout).until(
-            lambda _: self.get_today_counter() > initial_value
-        )
+        return self.wait_for_condition(lambda _: self.get_today_counter() > initial_value, timeout)
     
     @allure.step('Дождаться появления конкретного номера заказа в разделе В работе')
     def wait_for_order_in_process(self, order_number, timeout=30):
-        return WebDriverWait(self.driver, timeout).until(
-            lambda _: int(order_number) in self.get_in_process_order_numbers()
-        )
+        return self.wait_for_condition(lambda _: int(order_number) in self.get_in_process_order_numbers(), timeout)

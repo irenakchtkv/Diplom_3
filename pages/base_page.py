@@ -54,6 +54,14 @@ class BasePage:
         element = self.wait_for_element_visibility(locator)
         return element.text
 
+    @allure.step("Ожидание выполнения переданного условия")
+    def wait_for_condition(self, condition, timeout):
+        return WebDriverWait(self.driver, timeout).until(condition)
+
+    @allure.step("Ожидание исчезновения указанного текста элемента")
+    def wait_for_text_change(self, locator, text, timeout):
+        return WebDriverWait(self.driver, timeout).until_not(EC.text_to_be_present_in_element(locator, text))
+
     @allure.step('Перетащить и отпустить элемент')
     def drag_and_drop_element(self, source_locator, target_locator):
         source = self.wait_for_element_visibility(source_locator)

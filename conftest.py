@@ -23,15 +23,12 @@ def api_client():
     return APIClient()
 
 @pytest.fixture
-def user_data():
-    return generate_user_data()
-
-@pytest.fixture
-def registered_user(api_client, user_data):
+def registered_user(api_client):
+    user_data = generate_user_data()
 
     response = api_client.create_user(user_data)
 
-    assert response.status_code == 200
+    response.raise_for_status()
 
     access_token = response.json()['accessToken']
     refresh_token = response.json()['refreshToken']
